@@ -139,13 +139,13 @@ projects:
         - http://shapes.performing-arts.ch/performances/F25_Performance_Plan
         - http://shapes.performing-arts.ch/performances/Performance_Serie
         - http://shapes.performing-arts.ch/performances/Performance_Standalone
-        - http://shapes.performing-arts.ch/performances/Single_Performance
         # Autorités
         - http://shapes.performing-arts.ch/authorities/E39_Actor_special
         - http://shapes.performing-arts.ch/authorities/E28_Conceptual_Object
         - http://shapes.performing-arts.ch/authorities/Group_Legal_Body_Family
         - http://shapes.performing-arts.ch/authorities/E21_Person
         - http://shapes.performing-arts.ch/authorities/Place_known
+        - http://shapes.performing-arts.ch/authorities/Place_undefined
         - http://shapes.performing-arts.ch/authorities/Venue
       cacheSize: 1000
       maxResults: 6
@@ -159,4 +159,5 @@ projects:
         - field: altLabel
           boost: 5
           queryFiles:
+            - ./config/sapa/sparqlqueriesindex/performance_altlabel.rq
             - ./config/sapa/sparqlqueriesindex/authorities_altlabel.rq

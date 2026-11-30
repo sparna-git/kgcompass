@@ -1,0 +1,20 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX frbroo: <http://iflastandards.info/ns/fr/frbr/frbroo/>
+PREFIX spao: <http://ontology.performing-arts.ch/>
+SELECT DISTINCT ?entity ?value WHERE {
+  {
+    # Plan, Serie, Standalone : P102_has_title
+    VALUES ?class { frbroo:F25_Performance_Plan frbroo:F31_Performance }
+    ?entity a ?class ;
+      crm:P102_has_title/rdf:value ?value .
+  } UNION {
+    # Plan : P1_is_identified_by
+    ?entity a frbroo:F25_Performance_Plan ;
+      crm:P1_is_identified_by/rdf:value ?value .
+  } UNION {
+    # Plan : hasMusicTitle
+    ?entity a frbroo:F25_Performance_Plan ;
+      spao:hasMusicTitle ?value .
+  }
+}
