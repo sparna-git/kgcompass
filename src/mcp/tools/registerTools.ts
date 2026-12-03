@@ -8,6 +8,8 @@ import {
 } from "../utils/projectConfigAdapter";
 import { buildSchemaOverviewMarkdown } from "../utils/overviewMarkdown";
 
+import { buildConceptTree, type ConceptTreeNode } from "../utils/conceptTree";
+
 // SPARQL JSON results as a row count followed by a TSV table (header = variables).
 // About 4x smaller than the indented JSON, so large results fit in the client's
 // tool output limit. Anything that is not a SELECT result (ASK, unexpected
@@ -32,18 +34,25 @@ function sparqlResultToText(result: Record<string, unknown>): string {
   return [`${rows.length} rows`, vars.join("\t"), ...rows].join("\n");
 }
 
-// The concepts of a vocabulary as a count followed by a TSV table, like the
-// SPARQL results: one line per concept, its labels joined with " | ".
+/**
+ * Converts a list of concepts into a human-readable text representation, showing their hierarchy based on broader relationships.
+ * Each concept is displayed with its preferred labels, alternative labels (if any), and IRI.
+ * The hierarchy is represented using indentation to indicate parent-child relationships.
+ */
 function conceptsToText(scheme: string, concepts: ConceptInfo[]): string {
-  const cell = (labels: string[]) =>
-    labels.join(" | ").replace(/[\t\r\n]+/g, " ");
-  return [
-    `${concepts.length} concepts in ${scheme}`,
-    "concept\tprefLabel\taltLabel",
-    ...concepts.map(
-      (c) => `${c.iri}\t${cell(c.prefLabels)}\t${cell(c.altLabels)}`,
-    ),
-  ].join("\n");
+  const clean = (labels: string[]) =>
+    labels.join(" | ").replace(/[\r\n]+/g, " ");
+  const lines = [`# ${concepts.length} concepts in ${scheme}`, ""];
+  const write = (nodes: ConceptTreeNode[], indent: string) => {
+    for (const node of nodes) {
+      const alt =
+        node.altLabels.length > 0 ? `(alt: ${clean(node.altLabels)})` : "";
+      lines.push(`${indent}- ${clean(node.prefLabels)}${alt} <${node.iri}>`);
+      write(node.narrower, `${indent}  `);
+    }
+  };
+  write(buildConceptTree(concepts), "");
+  return lines.join("\n");
 }
 
 // This file centralizes registration of all MCP tools for the project.
@@ -59,14 +68,15 @@ export async function registerTools(
 ): Promise<void> {
   const { projectConfigAdapter, projectId } = options;
 
-  const [{ shaclTypes, useCases, conceptSchemes }, shapesGraphMeta] = await Promise.all([
-    projectConfigAdapter.getProjectConfig(projectId),
-    projectConfigAdapter.getShapesGraphMeta(projectId).catch(() => ({
-      title: undefined,
-      description: undefined,
-      agentInstruction: undefined,
-    })),
-  ]);
+  const [{ shaclTypes, useCases, conceptSchemes }, shapesGraphMeta] =
+    await Promise.all([
+      projectConfigAdapter.getProjectConfig(projectId),
+      projectConfigAdapter.getShapesGraphMeta(projectId).catch(() => ({
+        title: undefined,
+        description: undefined,
+        agentInstruction: undefined,
+      })),
+    ]);
 
   const fewShotsStepHint = ` Then call ${projectId}_get_few_shots once to load curated NL+SPARQL examples.`;
 

@@ -41,6 +41,7 @@ export interface ConceptInfo {
   iri: string;
   prefLabels: string[];
   altLabels: string[];
+  broader: string[];
 }
 
 /**
@@ -84,8 +85,6 @@ export interface ProjectConfigAdapter {
   /** Every concept of a vocabulary, with its labels. */
   listConcepts(projectId: string, scheme: string): Promise<ConceptInfo[]>;
 }
-
-const SKOS = "http://www.w3.org/2004/02/skos/core#";
 
 type SparqlTerm = { value: string; "xml:lang"?: string };
 type SparqlRow = Record<string, SparqlTerm | undefined>;
@@ -304,6 +303,7 @@ export class ConfigBackedProjectConfigAdapter implements ProjectConfigAdapter {
   // The concepts of each vocabulary, by project and vocabulary: read once in
   // the data, then kept in memory. Forgotten on failure, so that the next
   // call tries again.
+
   private readonly concepts = new Map<string, Promise<ConceptInfo[]>>();
 
   listConcepts(projectId: string, scheme: string): Promise<ConceptInfo[]> {
@@ -319,12 +319,20 @@ export class ConfigBackedProjectConfigAdapter implements ProjectConfigAdapter {
     return concepts;
   }
 
+  /**
+   * Loads the concepts of a vocabulary from the SPARQL endpoint, with their
+   * labels and broader relationships. Returns them in a flat array, sorted by IRI.
+   * The `broader` field contains the IRIs of the broader concepts, if any.
+   */
   private async loadConcepts(
     projectId: string,
     scheme: string,
   ): Promise<ConceptInfo[]> {
-    const query = `PREFIX skos: <${SKOS}>
-SELECT ?concept ?kind ?label WHERE {
+    const labelsQuery = `
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?concept ?kind ?label
+WHERE {
   ?concept skos:inScheme|skos:topConceptOf <${scheme}> .
   OPTIONAL {
     { ?concept skos:prefLabel ?label BIND("pref" AS ?kind) }
@@ -332,27 +340,59 @@ SELECT ?concept ?kind ?label WHERE {
     { ?concept skos:altLabel ?label BIND("alt" AS ?kind) }
   }
 }`;
+    const broaderQuery = `
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+    SELECT DISTINCT ?concept ?broader
+    WHERE {
+      ?concept skos:inScheme|skos:topConceptOf <${scheme}> .
+      { ?concept skos:broader ?broader }
+      UNION
+      { ?broader skos:narrower ?concept }
+    }`;
+
+    const [labelRows, broaderRows] = await Promise.all([
+      this.executeSparql(projectId, labelsQuery).then(rowsOf),
+      this.executeSparql(projectId, broaderQuery).then(rowsOf),
+    ]);
+
     const concepts = new Map<
       string,
-      { prefLabels: Set<string>; altLabels: Set<string> }
+      { prefLabels: Set<string>; altLabels: Set<string>; broader: Set<string> }
     >();
-    for (const row of rowsOf(await this.executeSparql(projectId, query))) {
+
+    const entryOf = (iri: string) => {
+      let entry = concepts.get(iri);
+      if (!entry) {
+        entry = {
+          prefLabels: new Set(),
+          altLabels: new Set(),
+          broader: new Set(),
+        };
+        concepts.set(iri, entry);
+      }
+      return entry;
+    };
+
+    for (const row of labelRows) {
       if (!row.concept) continue;
-      const iri = row.concept.value;
-      if (!concepts.has(iri))
-        concepts.set(iri, { prefLabels: new Set(), altLabels: new Set() });
+      const entry = entryOf(row.concept.value);
       if (!row.label) continue;
-      const entry = concepts.get(iri)!;
       (row.kind?.value === "alt" ? entry.altLabels : entry.prefLabels).add(
         withLang(row.label),
       );
     }
+    for (const row of broaderRows) {
+      if (!row.concept || !row.broader) continue;
+      const entry = entryOf(row.concept.value);
+      entry.broader.add(row.broader.value);
+    }
     return [...concepts]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([iri, { prefLabels, altLabels }]) => ({
+      .map(([iri, { prefLabels, altLabels, broader }]) => ({
         iri,
         prefLabels: [...prefLabels],
         altLabels: [...altLabels],
+        broader: [...broader],
       }));
   }
 }

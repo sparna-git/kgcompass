@@ -62,7 +62,7 @@
  - Les entités de type `crm:E42_Identifier` liées aux «Performance Plan» n’ont qu’une vocation de gestion interne à la Fondation SAPA jusqu’ici. Elles servent à faire le lien vers d’autres bases de données maintenues par la fondation.
  - Les «Linguistic Object» sont de simples annotations. Il est envisagé de les migrer vers des `crm:E62_String` à l’avenir.""";
   foaf:depiction <http://shapes.performing-arts.ch/images/diagramme-performances.png>;
-  dcat:distribution _:9fc21fe6e1fd49a08767bc609aee60ee2586;
+  dcat:distribution _:9fc21fe6e1fd49a08767bc609aee60ee3916;
   owl:versionInfo "1.0.0";
   adms:versionNotes """1.0.0 - 2026-02
 - First public release of the Performancesmodel"""@en;
@@ -71,7 +71,7 @@
   rdfs:seeAlso <https://shacl-play.sparna.fr/play/api/doc?url=https%3A%2F%2Fxls2rdf.sparna.fr%2Frest%2Fconvert%3Furl%3Dhttps%253A%252F%252Fdocs.google.com%252Fspreadsheets%252Fd%252F1kV0VCF5p8f-9A3LjGo9Vbz7sU8wP2mcp%252Fexport%253Fformat%253Dxlsx%26noPostProcessings%3Dtrue&includeDiagram=true&language=en>,
     <https://app.diagrams.net/#G1flBrt3fxLjf54wIwNkhwMRpWozFkNMa2#%7B%22pageId%22%3A%22phH6dvL8-G4Sl0bLUEO3%22%7D> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2586 dct:format <https://www.iana.org/assignments/media-types/text/turtle>;
+_:9fc21fe6e1fd49a08767bc609aee60ee3916 dct:format <https://www.iana.org/assignments/media-types/text/turtle>;
   dcat:downloadURL spao-pf:sapa-performances.ttl .
 
 spao-pf:F25_Performance_Plan a sh:NodeShape;
@@ -79,7 +79,7 @@ spao-pf:F25_Performance_Plan a sh:NodeShape;
   rdfs:label "Performance Plan"@en;
   rdfs:comment "Une production des arts de la scène, par exemple la production d'une pièce de théatre. Elle se distingue de ses séries de représentations, ou des représentations individuelles. Elle est constituée d'une activité créatrice générique et d'une sous-entité (performance Work)."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2587;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3917;
   foaf:depiction spao-pf:Performative_Work;
   shacl-play:background-color "FDDE34";
   sh:property spao-pf:F25_Performance_Plan_comment, spao-pf:F25_Performance_Plan_hasMusicTitle,
@@ -87,7 +87,7 @@ spao-pf:F25_Performance_Plan a sh:NodeShape;
     spao-pf:F25_Performance_Plan_P67_is_referred_to_by, spao-pf:F25_Performance_Plan_R14_incorporates,
     spao-pf:F25_Performance_Plan_sameAs .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2587 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3917 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Single_Performance a sh:NodeShape;
@@ -96,7 +96,7 @@ spao-pf:Single_Performance a sh:NodeShape;
   rdfs:comment """Une représentation unique. Elle correspond à un moment dans une journée donnée (par exemple une matinée ou une soirée). Elle peut être caractérisée par sa place dans la série de représentations à laquelle elle appartient (exemple \"première\" etc.). Elle peut être aussi être caractérisée vis-à-vis de l'ensemble des représentations (par exemple : \"première mondiale\", \"première en suisse\", etc.).
 Une représentation unique n'a pas de \"consists_of\" vers une autre représentation."""@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2588;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3918;
   foaf:depiction spao-pf:Performances;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Single_Performance_P9i_forms_part_of, spao-pf:Single_Performance_label,
@@ -113,7 +113,7 @@ WHERE {
  $this schema:additionalType <http://vocab.performing-arts.ch/hlsin> .
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2588 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3918 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Performance_Serie a sh:NodeShape;
@@ -122,7 +122,7 @@ spao-pf:Performance_Serie a sh:NodeShape;
   rdfs:comment """Série de représentations qui est donnée dans une lieu déterminé durant une période habituellement consécutive. Elle s'inscrit dans une saison théâtrale donnée. Elle donne accès aux publics à une production des arts de la scène. Parmi les activités créatrices spécifiques qui lui sont rattachées directement on retrouve l'ensemble des personnes et groupes impliquées dans sa réalisation (exemple les actrices et les acteurs). 
 Une série de représentation a des liens \"consists_of\" vers les représentations individuelles qui font partie de cette série."""@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2589;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3919;
   foaf:depiction spao-pf:Performances;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Performance_Serie_label, spao-pf:Performance_Serie_P102_has_title,
@@ -140,7 +140,7 @@ WHERE {
  $this schema:additionalType <http://vocab.performing-arts.ch/hlser> .
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2589 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3919 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Performance_Standalone a sh:NodeShape;
@@ -148,7 +148,7 @@ spao-pf:Performance_Standalone a sh:NodeShape;
   sh:target spao-pf:Performance_Standalone-target;
   rdfs:comment "Représentation isolée, sans lien avec une série de représentation ou une production donnée. Par exemple un workshop, une improvisation, etc."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2590;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3920;
   foaf:depiction spao-pf:Performances;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Performance_Standalone_P102_has_title, spao-pf:Performance_Standalone_P2_has_type,
@@ -166,7 +166,7 @@ WHERE {
  $this schema:additionalType <http://vocab.performing-arts.ch/hlsta> .
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2590 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3920 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:F22_Self-Contained_Expression a sh:NodeShape;
@@ -175,12 +175,12 @@ spao-pf:F22_Self-Contained_Expression a sh:NodeShape;
   rdfs:comment """Oeuvres non performatives comme les pièces de théâtre (écrites), les livrets d'opéra, les romans sur lesquels se sont basés les artistes pour créer la production d'art de la scène.
 Cette classe contient des URI en /u/ et /k/."""@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2591;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3921;
   foaf:depiction spao-pf:Non-Performative_Work;
   shacl-play:background-color "FDDE34";
   sh:property spao-pf:F22_Self-Contained_Expression_label, spao-pf:F22_Self-Contained_Expression_P102_has_title .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2591 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3921 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:F20_Performance_Work a sh:NodeShape;
@@ -188,14 +188,14 @@ spao-pf:F20_Performance_Work a sh:NodeShape;
   rdfs:label "Performance Work"@en;
   rdfs:comment "Partie d'une production des arts de la scène, d'un point de vue du contenu intellectuel abstrait (oeuvre FRBR). Y sont précisés les langues parlées et celles des sous-titres, ainsi que le genre artistique de rattachement de la production."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2592;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3922;
   foaf:depiction spao-pf:Performative_Work;
   shacl-play:background-color "FDDE34";
   sh:property spao-pf:F20_Performance_Work_inLanguage, spao-pf:F20_Performance_Work_label,
     spao-pf:F20_Performance_Work_P2_has_type, spao-pf:F20_Performance_Work_R12_is_realised_in,
     spao-pf:F20_Performance_Work_subtitleLanguage .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2592 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3922 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:F26_Recording a sh:NodeShape;
@@ -203,13 +203,13 @@ spao-pf:F26_Recording a sh:NodeShape;
   rdfs:label "Recording"@en;
   rdfs:comment "Enregistrement vidéo ou audio d'une représentation. Il est souvent lié aux documents présents dans les collections conservées par la Fondation SAPA."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2593;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3923;
   shacl-play:background-color "FDDE34";
   sh:property spao-pf:F26_Recording_duration, spao-pf:F26_Recording_label, spao-pf:F26_Recording_P102_has_title,
     spao-pf:F26_Recording_P2_has_type, spao-pf:F26_Recording_P67_is_referred_to_by, spao-pf:F26_Recording_P70_documents,
     spao-pf:F26_Recording_R14_incorporates, spao-pf:F26_Recording_seeAlso .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2593 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3923 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Creation_of_Performance_Plan a sh:NodeShape;
@@ -217,7 +217,7 @@ spao-pf:Creation_of_Performance_Plan a sh:NodeShape;
   sh:target spao-pf:Creation_of_Performance_Plan-target;
   rdfs:comment "Activité créatice à l'origine d'une production des arts de la scène. Elle est subdivisée en activités créatrices spécifiques pour indiquer les rôles de chaque intervenant dans la production, typiquement le producteur, le metteur en scène, le chorégraphe, etc."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2594;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3924;
   foaf:depiction spao-pf:Performative_Work;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Creation_of_Performance_Plan_P9_consists_of, spao-pf:Creation_of_Performance_Plan_R17_created,
@@ -232,7 +232,7 @@ WHERE {
  ?something a frbroo:F25_Performance_Plan . 
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2594 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3924 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Creation_of_Recording a sh:NodeShape;
@@ -240,7 +240,7 @@ spao-pf:Creation_of_Recording a sh:NodeShape;
   sh:target spao-pf:Creation_of_Recording-target;
   rdfs:comment "Activité créatice à l'origine d'un enregistrement. Elle est constituée d'activités créatrices spécifiques pour indiquer les rôles de chaque intervenant dans l'enregistrement."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2595;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3925;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Creation_of_Recording_P9_consists_of, spao-pf:Creation_of_Recording_R17_created,
     spao-pf:Creation_of_Recording_P4_has_time-span .
@@ -254,7 +254,7 @@ WHERE {
  ?something a frbroo:F26_Recording . 
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2595 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3925 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Creation_of_non-performative_work a sh:NodeShape;
@@ -262,7 +262,7 @@ spao-pf:Creation_of_non-performative_work a sh:NodeShape;
   sh:target spao-pf:Creation_of_non-performative_work-target;
   rdfs:comment "Activité créatice à l'origine d'une oeuvre non performative. Elle est constituée d'activités créatrices spécifiques pour indiquer les rôles de chaque intervenant dans l'oeuvre, typiquement l'auteur d'origine."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2596;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3926;
   foaf:depiction spao-pf:Non-Performative_Work;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Creation_of_non-performative_work_P9_consists_of, spao-pf:Creation_of_non-performative_work_R17_created .
@@ -276,21 +276,21 @@ WHERE {
  ?something a frbroo:F22_Self-Contained_Expression . 
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2596 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3926 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Activity_Participation a sh:NodeShape;
   rdfs:label "Activity Participation"@en;
-  rdfs:comment "Participation d'un ou plusieurs agents avec un type d'activité spécifique. Ces activités de participation spécifiques peuvent être liées soit à une activité créatrice générique, soit directement à une série de représentations ou une représentation unique."@fr;
+  rdfs:comment "Participation d'un ou plusieurs agents avec un type d'activité spécifique. Par exemple \"participation de Noemi Lapzeson en tant que chorégraphe (dans une production)\". Ces activités de participation spécifiques peuvent être liées soit à une activité créatrice générique, soit directement à une série de représentations ou une représentation unique."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2597;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3927;
   foaf:depiction spao-pf:Performances, spao-pf:Performative_Work, spao-pf:Non-Performative_Work;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:Activity_Participation_P14_carried_out_by, spao-pf:Activity_Participation_P2_has_type,
     spao-pf:Activity_Participation_index, spao-pf:Activity_Participation_comment, spao-pf:Activity_Participation_certainty,
     spao-pf:Activity_Participation_label, spao-pf:Activity_Participation_additionalType .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2597 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3927 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:E35_Title a sh:NodeShape;
@@ -298,11 +298,11 @@ spao-pf:E35_Title a sh:NodeShape;
   rdfs:label "Title"@en;
   rdfs:comment "Libellé qui permet d'identifier le sujet décrit. Il en existe plusieurs types (titre principal, sous-titre, etc.)"@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2598;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3928;
   shacl-play:background-color "FEF1BC";
   sh:property spao-pf:E35_Title_P2_has_type, spao-pf:E35_Title_value .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2598 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3928 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:E33_Linguistic_Object a sh:NodeShape;
@@ -310,7 +310,7 @@ spao-pf:E33_Linguistic_Object a sh:NodeShape;
   sh:target spao-pf:E33_Linguistic_Object-target;
   rdfs:comment "Description ou note sur l'entité concernée qui peut porter sur des aspects distincts comme la musique, le contexte, la mise en scène etc."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2599;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3929;
   shacl-play:background-color "FDDE34";
   sh:property spao-pf:E33_Linguistic_Object_P2_has_type, spao-pf:E33_Linguistic_Object_value .
 
@@ -321,7 +321,7 @@ WHERE {
  $this a crm:E33_Linguistic_Object.
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2599 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3929 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:E52_Time-Span a sh:NodeShape;
@@ -329,12 +329,12 @@ spao-pf:E52_Time-Span a sh:NodeShape;
   rdfs:label "Time-Span"@en;
   rdfs:comment "Période temporelle pour laquelle on précise la date de début et celle de fin d'un événement. Cet événement peut être une représentation, une saison, une représentation isolée ou encore un enregistrement."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2600;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3930;
   shacl-play:background-color "86BCC8";
   sh:property spao-pf:E52_Time-Span_label, spao-pf:E52_Time-Span_P82a_begin_of_the_begin,
     spao-pf:E52_Time-Span_P82b_end_of_the_end .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2600 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3930 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:E42_Identifier a sh:NodeShape;
@@ -342,19 +342,19 @@ spao-pf:E42_Identifier a sh:NodeShape;
   rdfs:label "Identifier"@en;
   rdfs:comment "Identifiants qui font référence à des notices sur le même sujet dans d'autres base de données internes à la Fondation SAPA"@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2601;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3931;
   shacl-play:background-color "FEF1BC";
   sh:property spao-pf:E42_Identifier_P2_has_type, spao-pf:E42_Identifier_value .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2601 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3931 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:E4_Period a sh:NodeShape;
   rdfs:label "Saison"@en;
   sh:target spao-pf:E4_Period-target;
-  rdfs:comment "Saison théâtrale durant laquelle se sont déroulées des séries de représentations."@fr;
+  rdfs:comment "Saison théâtrale durant laquelle se sont déroulées des séries de représentations. Les saisons peuvent aller d'août à juillet et sont libellées \"Saison 2018/2019\" ou pour les plus anciennes correspondent à une année civile et sont libellées \"Saison 1833\". La période couverte exacte est indiquée par un TimeSpan."@fr;
   sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee2602;
+  sh:ignoredProperties _:9fc21fe6e1fd49a08767bc609aee60ee3932;
   foaf:depiction spao-pf:Performances;
   shacl-play:background-color "83DDFF";
   sh:property spao-pf:E4_Period_label, spao-pf:E4_Period_P4_has_time-span .
@@ -366,7 +366,7 @@ WHERE {
  $this a crm:E4_Period .
 }""" .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2602 rdf:first rdf:type;
+_:9fc21fe6e1fd49a08767bc609aee60ee3932 rdf:first rdf:type;
   rdf:rest rdf:nil .
 
 spao-pf:Concept a sh:NodeShape;
@@ -478,10 +478,10 @@ spao-pf:Performance_Serie_P2_has_type a skos:Concept;
   sh:nodeKind sh:IRI;
   sh:class skos:Concept;
   sh:node spao-pf:Performance_Type;
-  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee2603;
+  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee3933;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2603 rdfs:label "" .
+_:9fc21fe6e1fd49a08767bc609aee60ee3933 rdfs:label "" .
 
 spao-pf:Performance_Serie_P67i_is_referred_to_by a skos:Concept;
   sh:path crm:P67i_is_referred_to_by;
@@ -825,18 +825,18 @@ spao-pf:F26_Recording_label a skos:Concept;
   sh:description "Libellé général qui permet d'identifier cet enregistrement."@fr;
   sh:maxCount "1"^^xsd:integer;
   sh:nodeKind sh:Literal;
-  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee2606;
+  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee3936;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2604 sh:datatype xsd:string .
+_:9fc21fe6e1fd49a08767bc609aee60ee3934 sh:datatype xsd:string .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2605 sh:datatype rdf:langString .
+_:9fc21fe6e1fd49a08767bc609aee60ee3935 sh:datatype rdf:langString .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2606 a rdf:List;
-  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2604;
-  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee2607 .
+_:9fc21fe6e1fd49a08767bc609aee60ee3936 a rdf:List;
+  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3934;
+  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee3937 .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2607 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2605;
+_:9fc21fe6e1fd49a08767bc609aee60ee3937 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3935;
   rdf:rest rdf:nil .
 
 spao-pf:F26_Recording_P102_has_title a skos:Concept;
@@ -874,18 +874,18 @@ spao-pf:F26_Recording_P70_documents a skos:Concept;
     "Link to the performance being recorded"@en;
   sh:maxCount "1"^^xsd:integer;
   sh:nodeKind sh:IRI;
-  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee2610;
+  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee3940;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2608 sh:class spao-pf:Single_Performance .
+_:9fc21fe6e1fd49a08767bc609aee60ee3938 sh:class spao-pf:Single_Performance .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2609 sh:class spao-pf:Performance_Standalone .
+_:9fc21fe6e1fd49a08767bc609aee60ee3939 sh:class spao-pf:Performance_Standalone .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2610 a rdf:List;
-  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2608;
-  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee2611 .
+_:9fc21fe6e1fd49a08767bc609aee60ee3940 a rdf:List;
+  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3938;
+  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee3941 .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2611 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2609;
+_:9fc21fe6e1fd49a08767bc609aee60ee3941 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3939;
   rdf:rest rdf:nil .
 
 spao-pf:F26_Recording_R14_incorporates a skos:Concept;
@@ -998,23 +998,23 @@ spao-pf:Activity_Participation_P14_carried_out_by a skos:Concept;
   sh:description "Acteur qui est conduit cette activité. Peut être répété."@fr;
   sh:minCount "1"^^xsd:integer;
   sh:nodeKind sh:IRI;
-  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee2615;
+  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee3945;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2612 sh:class crm:E21_Person .
+_:9fc21fe6e1fd49a08767bc609aee60ee3942 sh:class crm:E21_Person .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2613 sh:class crm:E74_Group .
+_:9fc21fe6e1fd49a08767bc609aee60ee3943 sh:class crm:E74_Group .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2614 sh:class crm:E39_Actor .
+_:9fc21fe6e1fd49a08767bc609aee60ee3944 sh:class crm:E39_Actor .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2615 a rdf:List;
-  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2612;
-  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee2616 .
+_:9fc21fe6e1fd49a08767bc609aee60ee3945 a rdf:List;
+  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3942;
+  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee3946 .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2616 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2613;
-  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee2617 .
+_:9fc21fe6e1fd49a08767bc609aee60ee3946 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3943;
+  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee3947 .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2617 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2614;
+_:9fc21fe6e1fd49a08767bc609aee60ee3947 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3944;
   rdf:rest rdf:nil .
 
 spao-pf:Activity_Participation_P2_has_type a skos:Concept;
@@ -1130,10 +1130,10 @@ spao-pf:E33_Linguistic_Object_P2_has_type a skos:Concept;
   sh:nodeKind sh:IRI;
   sh:class skos:Concept;
   sh:node spao-pf:Linguistic_Object_Type;
-  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee2618;
+  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee3948;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2618 rdfs:label "" .
+_:9fc21fe6e1fd49a08767bc609aee60ee3948 rdfs:label "" .
 
 spao-pf:E33_Linguistic_Object_value a skos:Concept;
   sh:path rdf:value;
@@ -1153,10 +1153,10 @@ spao-pf:E35_Title_P2_has_type a skos:Concept;
   sh:nodeKind sh:IRI;
   sh:class skos:Concept;
   sh:node spao-pf:Title_Type;
-  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee2619;
+  sh:group _:9fc21fe6e1fd49a08767bc609aee60ee3949;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2619 rdfs:label "" .
+_:9fc21fe6e1fd49a08767bc609aee60ee3949 rdfs:label "" .
 
 spao-pf:E35_Title_value a skos:Concept;
   sh:path rdf:value;
@@ -1165,19 +1165,19 @@ spao-pf:E35_Title_value a skos:Concept;
   sh:minCount "1"^^xsd:integer;
   sh:maxCount "1"^^xsd:integer;
   sh:nodeKind sh:Literal;
-  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee2622;
+  sh:or _:9fc21fe6e1fd49a08767bc609aee60ee3952;
   dash:searchWidget core:SearchProperty;
   skos:inScheme <http://shapes.performing-arts.ch/performances> .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2620 sh:datatype xsd:string .
+_:9fc21fe6e1fd49a08767bc609aee60ee3950 sh:datatype xsd:string .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2621 sh:datatype rdf:langString .
+_:9fc21fe6e1fd49a08767bc609aee60ee3951 sh:datatype rdf:langString .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2622 a rdf:List;
-  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2620;
-  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee2623 .
+_:9fc21fe6e1fd49a08767bc609aee60ee3952 a rdf:List;
+  rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3950;
+  rdf:rest _:9fc21fe6e1fd49a08767bc609aee60ee3953 .
 
-_:9fc21fe6e1fd49a08767bc609aee60ee2623 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee2621;
+_:9fc21fe6e1fd49a08767bc609aee60ee3953 rdf:first _:9fc21fe6e1fd49a08767bc609aee60ee3951;
   rdf:rest rdf:nil .
 
 spao-pf:E42_Identifier_P2_has_type a skos:Concept;
