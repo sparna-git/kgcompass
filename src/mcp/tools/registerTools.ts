@@ -625,9 +625,9 @@ export async function registerTools(
       {
         title: `Concepts of a vocabulary of project ${projectId}`,
         description:
-          `${projectId}_list_concepts : returns every concept of a controlled vocabulary of project '${projectId}', with its IRI and its labels, to find the IRI of a value such as an activity type, a genre or a language. ` +
+          `${projectId}_list_concepts : returns every concept of a controlled vocabulary of project '${projectId}', with its IRI and its labels, to find the IRI of a value. ` +
           `MANDATORY when the query needs a value of a vocabulary (a property with a 'vocabulary' in ${projectId}_discover_nodeshapes): call it after ${projectId}_reconcile_entities, before ${projectId}_query_sparql, and use the IRIs it returns. ` +
-          `Prefer it over a SPARQL search on the labels.`,
+          `PREFER it over a SPARQL search on the labels.`,
         inputSchema: {
           scheme: z
             .enum(conceptSchemes as [string, ...string[]])

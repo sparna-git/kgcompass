@@ -19,6 +19,10 @@ The config file is the one given by `--config=` in the `start` script. The paths
 
 For a project named `ep`, the server exposes `ep_schema_overview`, `ep_get_few_shots`, `ep_discover_nodeshapes`, `ep_reconcile_entities` and `ep_query_sparql`. It also exposes a `healthcheck` tool and a `sparql-query-guide` prompt.
 
+A project that lists `conceptSchemes` also gets `<project>_list_concepts`, which returns every concept of one of these vocabularies with its IRI and its labels. The project without that list has no such tool. Each vocabulary is read once from the endpoint, then kept in memory until the server restarts.
+
+In `discover_nodeshapes`, a property whose `sh:node` points to a shape with a `skos:inScheme` property and a `sh:hasValue` gets a `vocabulary` field with the IRI of that vocabulary, in place of the shape in `targetShape`.
+
 ## Config file
 
 ```yaml
@@ -37,9 +41,9 @@ projects:
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `shacl`          | The SHACL files that describe the graph. Several paths are separated by spaces.                                          |
 | `sparqlEndpoint` | The endpoint the queries are sent to.                                                                                    |
-| `shaclTypes`     | Optional. The values accepted by the `type` parameter of the reconciliation. Defaults to the IRIs of all the NodeShapes. |
 | `useCases`       | Optional. The rows (`title`, `entryPoint`, `joins`) of the use case table in the schema overview.                        |
 | `fewShotsFile`   | Optional. A JSON file of `question` and `sparql` pairs, returned by `get_few_shots`.                                     |
+| `conceptSchemes` | Optional. The IRIs of the controlled vocabularies (`skos:ConceptScheme`) that `list_concepts` returns the concepts of.   |
 | `reconciliation` | Optional. One service, or a list of services tried in order until one returns candidates.                                |
 
 The reconciliation services, to put in `implementation` (see [Reconciliation](#reconciliation)):
@@ -50,7 +54,7 @@ The reconciliation services, to put in `implementation` (see [Reconciliation](#r
 - `LuceneGraphDBReconcileService`: search through a Lucene connector of GraphDB, named by `luceneIndexName`.
 - `IsidoreApiReconcileService`: calls the suggest API of ISIDORE.
 
-They accept `cacheSize` and `maxResults`, except the last one.
+They accept `cacheSize` and `maxResults`, except the last one. They all accept `shaclTypes`: the values accepted by the `type` parameter of `reconcile_entities`, the IRIs of all the NodeShapes by default. When `reconciliation` is a list, the tool accepts the `shaclTypes` of all its services.
 
 ### Lunr index
 
