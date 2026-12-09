@@ -117,6 +117,7 @@ projects:
   sapa:
     shacl: ./config/sapa/sapa-authorities.ttl ./config/sapa/sapa-performances.ttl
     sparqlEndpoint: https://qlever.performing-arts.ch/
+    fewShotsFile: ./config/sapa/few-shots.json
     # Vocabulaires lus par le tool sapa_list_concepts : ceux des 2 SHACL
     conceptSchemes:
       - http://vocab.performing-arts.ch/mu
